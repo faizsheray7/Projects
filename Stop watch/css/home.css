@@ -1,0 +1,248 @@
+
+/* =========================
+   RESET
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =========================
+   BODY
+========================= */
+body {
+  min-height: 100vh;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #f3f4f7, #e3e6ee);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 80px; /* space for navbar */
+}
+
+/* =========================
+   NAVBAR
+========================= */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(255,255,255,0.65);
+  backdrop-filter: blur(20px);
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  padding: 15px 0;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+  z-index: 999;
+}
+
+nav a {
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: #2b2e4a;
+  position: relative;
+  transition: 0.3s;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: #f92672;
+  transition: 0.3s;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* =========================
+   CLOCK CARD (Reusable)
+========================= */
+.clock-card {
+  position: relative;
+  padding: 40px 50px;
+  border-radius: 28px;
+  background: rgba(255,255,255,0.65);
+  backdrop-filter: blur(20px);
+  text-align: center;
+  overflow: hidden;
+  margin: 20px;
+  width:  560px;
+  z-index: 1;
+}
+
+/* Rotating conic-gradient border */
+.clock-card::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 34px;
+  background: conic-gradient(
+    #6a11cb,
+    #2575fc,
+    #20e3b2,
+    #fddb92,
+    #6a11cb
+  );
+  animation: spin 20s linear infinite;
+  z-index: -1;
+}
+
+/* Inner card to create border cut */
+.clock-card::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 22px;
+  background: rgba(255,255,255,0.75);
+  z-index: 0;
+}
+
+.clock-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================
+   DIGITAL CLOCK
+========================= */
+#timer {
+  font-size: 3rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #2b2e4a;
+  margin-bottom: 10px;
+}
+
+#date {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #6a11cb;
+}
+
+/* =========================
+   ANALOG CLOCK
+========================= */
+.analog-clock {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  border: 6px solid #f92672;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  box-shadow: 4px 4px 10px rgba(0,0,0,0.1), inset 0 0 15px rgba(255,0,200,0.2);
+  margin: 0 auto;
+}
+
+.hand {
+  position: absolute;
+  width: 50%;
+  top: 48%;
+  transform-origin: 100%;
+  transform: rotate(90deg);
+  transition: all 0.05s cubic-bezier(0.4,2.3,0.3,1);
+}
+
+.hour {
+  height: 6px;
+  background: #2575fc;
+}
+
+.minute {
+  height: 4px;
+  background: #20e3b2;
+}
+
+.second {
+  height: 2px;
+  background: #f92672;
+}
+
+.center-dot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #f92672;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+#buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+button {
+  background: #f3f4f7;
+  color: #2b2e4a;
+  border: none;
+  border-radius: 18px;
+  padding: 12px 28px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 6px 6px 12px rgba(0,0,0,0.1), -6px -6px 12px #ffffff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 10px 10px 20px rgba(0,0,0,0.15), -10px -10px 20px #ffffff;
+}
+
+button:active {
+  transform: translateY(0);
+  box-shadow: inset 4px 4px 10px rgba(0,0,0,0.1), inset -4px -4px 10px #ffffff;
+}
+
+/* =========================
+   ROTATION
+========================= */
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+  body {
+    padding-top: 70px;
+  }
+
+  .clock-card {
+    width: 260px;
+    padding: 30px 40px;
+  }
+
+  #timer {
+    font-size: 2.2rem;
+  }
+
+  #date {
+    font-size: 1rem;
+  }
+
+  .analog-clock {
+    width: 150px;
+    height: 150px;
+  }
+
+  nav {
+    gap: 20px;
+  }
+}
